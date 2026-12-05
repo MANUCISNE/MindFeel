@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindFeel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* VOICE tender, everyday: a calm pocket companion
+   IDEA a little pocket journal with a sunrise on its cover
+   PICTURE home: layered sunrise hills; breathing: a big living circle
+   COLOUR blush ground, peach field, plum ink, sea-blue accent
+   TYPE Fraunces display + Nunito text
+   LAYOUT one centred column, max 620px, phone first */
+:root{color-scheme:light dark;--bg:light-dark(#fdf3ee,#1b1420);--field:light-dark(#f6c2ad,#3b2431);--field2:light-dark(#efa58c,#4c2d3c);--ink:light-dark(#33233a,#f6e9ee);--soft:light-dark(#6b5670,#c9b5c6);--card:light-dark(#ffffff,#261d2c);--line:light-dark(#efd9cf,#3d3045);--sea:light-dark(#2c6e8a,#86c7df);--seaInk:light-dark(#ffffff,#10232c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.wrap{max-width:620px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 48px}
+button,a.btn{font:inherit;font-weight:700;min-height:46px;border-radius:999px;border:0;padding:10px 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.pri{background:var(--sea);color:var(--seaInk)}
+.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.back{background:none;color:var(--soft);padding:8px 0;min-height:44px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--field);position:relative;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(170px,34vw,230px)}
+.hero .t{position:absolute;left:0;right:0;top:0;padding:22px max(18px,5vw)}
+.hero h1{font-size:clamp(40px,9vw,56px)}
+.hero p{margin:4px 0 0;color:var(--ink);opacity:.85;font-weight:600}
+.tiles{display:grid;gap:14px;margin-top:-26px;position:relative}
+.tile{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border-radius:22px;padding:16px 18px;box-shadow:0 1px 0 var(--line),0 8px 24px -16px #33233a55;min-height:96px;width:100%}
+.tile h2{font-size:22px}
+.tile p{margin:2px 0 0;color:var(--soft);font-weight:600;font-size:15px}
+.tile svg{width:72px;height:72px}
+.homenote{color:var(--soft);font-size:14px;margin:22px 4px 0}
+</style>
+<section class="view" id="v-home">
+  <div class="hero">
+    <svg viewBox="0 0 600 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset="1" stop-color="#f7b27a"/></linearGradient></defs>
+      <circle cx="430" cy="150" r="70" fill="url(#sun)" opacity=".95"/>
+      <path d="M0 160 C120 120 220 150 320 135 S520 110 600 140 V230 H0Z" fill="var(--field2)" opacity=".7"/>
+      <path d="M0 190 C140 160 260 200 380 180 S540 165 600 182 V230 H0Z" fill="var(--bg)" opacity=".55"/>
+      <path d="M0 214 C160 198 320 222 600 204 V230 H0Z" fill="var(--bg)"/>
+    </svg>
+    <div class="t"><h1>MindFeel</h1><p id="hello">Um espaço só seu, para cuidar de como se sente.</p></div>
+  </div>
+  <div class="wrap">
+    <div class="tiles">
+      <button class="tile" data-go="hoje">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#ffe2a6"/><circle cx="36" cy="38" r="17" fill="#f7b27a"/><circle cx="30" cy="36" r="2.2" fill="#33233a"/><circle cx="42" cy="36" r="2.2" fill="#33233a"/><path d="M29 43 q7 6 14 0" stroke="#33233a" stroke-width="2.4" fill="none" stroke-linecap="round"/><g stroke="#f7b27a" stroke-width="3" stroke-linecap="round"><path d="M36 10v6"/><path d="M14 26l5 3"/><path d="M58 26l-5 3"/></g></svg>
+        <span><h2>Como eu estou hoje?</h2><p>Escolha o sentimento do seu dia</p></span>
+      </button>
+      <button class="tile" data-go="respirar">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#cfe8f1"/><circle cx="36" cy="36" r="22" fill="#86c7df" opacity=".6"/><circle cx="36" cy="36" r="12" fill="#2c6e8a"/><path d="M14 52 q10-7 20 0 t20 0" stroke="#2c6e8a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+        <span><h2>Vamos respirar juntos?</h2><p>Uma respiração guiada, passo a passo</p></span>
+      </button>
+      <button class="tile" data-go="diario">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#f6d3e0"/><rect x="21" y="16" width="30" height="40" rx="4" fill="#fff"/><rect x="21" y="16" width="7" height="40" rx="3" fill="#c76b8f"/><g stroke="#c9a8b8" stroke-width="2" stroke-linecap="round"><path d="M33 27h12"/><path d="M33 34h12"/><path d="M33 41h8"/></g><path d="M47 44 l6-6 3 3 -6 6 -4 1z" fill="#33233a"/></svg>
+        <span><h2>Diário da emoção</h2><p>Escreva ou fale como se sente</p></span>
+      </button>
+    </div>
+    <p class="homenote">O que escrever fica guardado só para você.</p>
+  </div>
+</section>
+
+<style>
+.head{padding:14px 0 4px}
+.head h2{font-size:clamp(30px,7vw,40px)}
+.head p{color:var(--soft);margin:6px 0 0;font-weight:600}
+.feels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.feel{justify-content:flex-start;border-radius:18px;min-height:56px;padding:10px 14px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-size:17px}
+.feel i{width:18px;height:18px;border-radius:50%;flex:none;background:var(--c)}
+.feel[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--c);background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.phrase{background:var(--card);border-radius:24px;padding:24px 22px;position:relative;box-shadow:0 8px 28px -18px #33233a66;border-top:10px solid var(--c,var(--field2))}
+.phrase .tag{font-weight:700;color:var(--soft);font-size:14px;margin:0 0 10px}
+.phrase blockquote{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(21px,5vw,25px);line-height:1.35;font-weight:500}
+.phrase blockquote span{display:block;margin-top:12px;font-family:Nunito,sans-serif;font-size:17px;line-height:1.55;color:var(--soft);font-weight:600}
+.phrase ul{margin:12px 0 0;padding-left:20px;font:600 16px/1.5 Nunito,sans-serif;color:var(--soft)}
+.phrase li{margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fade{animation:fin .5s ease}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.empty{color:var(--soft);text-align:center;padding:26px 10px;border:2px dashed var(--line);border-radius:22px;font-weight:600}
+</style>
+<section class="view" id="v-hoje">
+  <div class="wrap">
+    <button class="back" data-go="home">‹ Início</button>
+    <div class="head"><h2>Qual o sentimento que define o meu dia de hoje?</h2></div>
+    <div class="feels" id="feels"></div>
+    <div id="phraseBox"><div class="empty">Toque num sentimento para receber a sua frase de hoje.</div></div>
+  </div>
+</section>
+
+<style>
+.breath{display:grid;place-items:center;margin:8px 0 6px;position:relative;height:min(78vw,340px)}
+.ring{position:absolute;width:min(74vw,320px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--sea) 35%,var(--bg)),color-mix(in srgb,var(--sea) 70%,var(--bg)));transform:scale(.5);transition:transform 3.6s ease-in-out;box-shadow:0 0 0 18px color-mix(in srgb,var(--sea) 10%,transparent)}
+.ring.big{transform:scale(1)}
+.bcore{position:relative;text-align:center;color:var(--ink);padding:0 20px}
+.bword{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,8vw,40px);font-weight:600}
+.bcount{font-size:44px;font-weight:700;line-height:1.1;min-height:48px;font-variant-numeric:tabular-nums}
+.bextra{text-align:center;font-weight:700;font-size:18px;min-height:56px;margin:4px 8px 0;color:var(--ink);text-wrap:balance}
+.dots{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.done{background:var(--sea)}
+.intro{background:var(--card);border-radius:24px;padding:22px;font-size:18px;line-height:1.6;box-shadow:0 8px 28px -18px #33233a66;margin-top:14px}
+.ctr{justify-content:center}
+</style>
+<section class="view" id="v-respirar">
+  <div class="wrap">
+    <button class="back" data-go="home">‹ Início</button>
+    <div class="head"><h2>Vamos respirar juntos?</h2></div>
+    <div id="bIntro">
+      <p class="intro">Sei que você está sentindo um desconforto, ou talvez uma falta de ar, mas vou te convidar para respirar um pouco comigo. Vou te dar alguns comandos. É importante que você leia e lembre que eu estou aqui com você. Então, vamos lá?</p>
+      <div class="row ctr"><button class="pri" id="bStart">Vamos lá</button></div>
+    </div>
+    <div id="bRun" hidden>
+      <div class="breath"><div class="ring" id="ring"></div><div class="bcore"><div class="bword" id="bWord">Puxe o ar</div><div class="bcount" id="bCount">1</div></div></div>
+      <p class="bextra" id="bExtra"></p>
+      <div class="dots" id="dots"></div>
+      <div class="row ctr"><button class="sec" id="bPause">Pausar</button><button class="sec" id="bStop">Parar</button></div>
+    </div>
+    <div id="bEnd" hidden>
+      <p class="intro" style="text-align:center"><b style="font-family:Fraunces,serif;font-size:24px;font-weight:600">Como você está?</b><br>Pronto(a) para continuar ou precisa respirar mais uma vez?</p>
+      <div class="row ctr"><button class="pri" id="bAgain">Respirar mais uma vez</button><button class="sec" data-go="home">Estou pronto(a) para continuar</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.compose{background:var(--card);border-radius:24px;padding:16px;box-shadow:0 8px 28px -18px #33233a66;margin-top:12px}
+textarea,input[type=tel]{width:100%;font:16px/1.55 Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+textarea{min-height:150px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{min-height:36px;padding:4px 12px;font-size:14px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 25%,var(--card));box-shadow:inset 0 0 0 2px var(--c)}
+.mic{width:46px;padding:0;flex:none}
+.mic.live{background:#c7405e;color:#fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #c7405e33}}
+.partial{color:var(--soft);font-style:italic;min-height:1.5em;margin:6px 2px 0;font-size:15px}
+.bar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.bar .grow{flex:1}
+.entries{margin-top:22px;display:grid;gap:12px}
+.entry{background:var(--card);border-radius:20px;padding:16px 18px;border-left:6px solid var(--c,var(--line))}
+.entry .meta{font-size:14px;color:var(--soft);font-weight:700;display:flex;gap:10px;flex-wrap:wrap}
+.entry .txt{white-space:pre-wrap;margin:6px 0 0;overflow-wrap:anywhere}
+.entry .row{margin-top:10px;gap:8px}
+.entry .row button,.entry .row a{min-height:40px;padding:6px 14px;font-size:15px}
+.wa{background:#1f8f4e;color:#fff}
+.psy{margin-top:22px;background:color-mix(in srgb,var(--field) 45%,var(--bg));border-radius:20px;padding:14px 16px}
+.psy label{font-weight:700;display:block;margin-bottom:6px}
+.psy small{color:var(--soft);display:block;margin-top:6px;font-size:14px}
+.status{font-size:14px;color:var(--soft);margin:8px 2px 0}
+h3{font-size:22px;margin-top:26px}
+</style>
+<section class="view" id="v-diario">
+  <div class="wrap">
+    <button class="back" data-go="home">‹ Início</button>
+    <div class="head"><h2>Diário da emoção</h2><p>Escreva, ou toque no microfone e fale, como está se sentindo.</p></div>
+    <div class="compose">
+      <div class="chips" id="dChips" aria-label="Sentimento"></div>
+      <textarea id="dText" placeholder="Hoje eu estou me sentindo..."></textarea>
+      <p class="partial" id="dPartial" aria-live="polite"></p>
+      <div class="bar">
+        <button class="sec mic" id="dMic" hidden aria-label="Falar em vez de escrever" title="Falar em vez de escrever"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <span class="grow"></span>
+        <button class="pri" id="dSave">Guardar</button>
+      </div>
+      <p class="status" id="dStatus"></p>
+    </div>
+    <div class="psy">
+      <label for="psyNum">WhatsApp da minha psicóloga</label>
+      <input type="tel" id="psyNum" inputmode="tel" placeholder="Ex.: 351912345678" autocomplete="off">
+      <small>Com o indicativo do país, só números. Se deixar vazio, o WhatsApp pede para escolher o contacto.</small>
+    </div>
+    <h3>Os meus registos</h3>
+    <div class="entries" id="dList"></div>
+  </div>
+</section>
+
+<script>
+{
+const FEELS=[["Tristeza","#7c9cc9"],["Alegria","#f2c14e"],["Desânimo","#a39aa8"],["Raiva","#d9534f"],["Empolgado/a","#f28c4b"],["Esperança","#5fb3a1"],["Entusiasmo","#e0679a"],["Serenidade","#86c7df"]];
+const COL=Object.fromEntries(FEELS);
+const P=[
+["O que estou a sentir merece ser ouvido, não escondido.","Permite-te reconhecer as tuas emoções sem medo de seres julgado/a."],
+["O que está a pesar na minha mente neste momento?","Dar nome às preocupações pode ajudar a torná-las menos confusas."],
+["O meu corpo está a tentar dizer-me alguma coisa. Estou a ouvi-lo?","Aprende a respeitar os sinais do teu corpo e a dar-lhe momentos de descanso."],
+["O medo está a proteger-me ou a impedir-me de viver?","Não deixes que o receio de falhar te impeça de descobrir novas possibilidades."],
+["Nem tudo aquilo que imagino vai acontecer.","A minha mente pode antecipar cenários negativos, mas isso não significa que sejam reais."],
+["O medo de falhar não precisa de me impedir de tentar.","Errar faz parte da aprendizagem e não diminui o meu valor."],
+["Não tenho de comparar o meu caminho com o dos outros.","Cada pessoa tem o seu ritmo e posso respeitar o meu próprio processo."],
+["Tenho o direito de cometer erros.","Cada erro pode ensinar-me algo e não determina o meu valor enquanto pessoa."],
+["Posso reconhecer as minhas conquistas, mesmo as mais pequenas.","Cada progresso merece ser valorizado, independentemente da sua dimensão."],
+["Não preciso de lutar contra todas as emoções desconfortáveis.","Posso aprender a acolhê-las e permitir que existam sem me julgar."],
+["O meu corpo merece descanso e atenção.","Posso respeitar os seus sinais e criar momentos para recuperar energia."],
+["Nem todos os dias têm de ser produtivos.","Tenho o direito de descansar sem sentir culpa ou pressão."],
+["Posso pedir ajuda quando sinto que não consigo lidar com tudo sozinho/a.","Procurar apoio é um ato de coragem e de cuidado comigo próprio/a."],
+["Tenho o direito de estabelecer limites.","Dizer NÃO quando preciso também é uma forma de proteger o meu bem-estar."],
+["Posso aprender a confiar no processo, mesmo quando os resultados demoram.","A mudança acontece gradualmente e cada pequeno passo tem importância."],
+["Posso dar-me autorização para recomeçar.","Um dia difícil não apaga as conquistas que alcancei até aqui."],
+["Eu sou maior do que qualquer medo ou obstáculo.","A coragem não é a ausência de medo, mas a decisão de seguir em frente mesmo com ele."],
+["Eu escolho soltar o controle.","Nem tudo depende de mim, e soltar o peso me traz leveza."],
+["Meu valor não depende da minha produtividade.","Eu mereço descanso, paz e pausas sem culpa."],
+["Respirar fundo é o meu superpoder.","Com cada inspiração, trago calma; com cada expiração, solto a tensão."],
+["O pior cenário que imagino na minha cabeça raramente acontece.","Estou gastando energia com o que ainda não é real."],
+["Eu me permito sentir o que sinto sem me julgar.","Acolher a minha vulnerabilidade é o primeiro passo."],
+["Eu faço o meu melhor todos os dias, e isso já basta.","Sou suficiente exatamente do jeito que sou."],
+["Cada dia é uma nova oportunidade para recomeçar.","O que passou não dita quem eu sou agora."],
+["Eu mereço a mesma paciência e carinho que ofereço aos outros.","Serei gentil comigo mesma hoje."],
+["Vamos fazer um exercício juntos?",null,["Tente perceber ao seu redor 5 coisas que você pode ver: pode ser um objeto na mesa, a cor da parede, uma planta, uma caneta.","Tente perceber 2 coisas que você pode cheirar: o aroma do café, o perfume do sabonete, o cheiro do ar fresco.","Tente perceber 1 coisa que você pode saborear: o gosto de um gole de água ou até mesmo o gosto neutro na sua boca.","Agora solte os ombros bem longe das orelhas, destrave a mandíbula (encoste a ponta da língua no céu da boca, logo atrás dos dentes) e dê uma espreguiçada longa."]],
+["Não preciso resolver tudo hoje.","Um passo de cada vez é mais do que suficiente."],
+["Meus pensamentos não são fatos.","Minha mente está apenas tentando me proteger, mas eu estou no controle."],
+["Eu já superei momentos difíceis antes.","Sou mais forte do que imagino e tenho resiliência dentro de mim."],
+["Está tudo bem não ter todas as respostas agora.","A incerteza faz parte da vida e eu posso lidar com ela."]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* navegação */
+const VIEWS=["home","hoje","respirar","diario"];
+function show(v){if(!VIEWS.includes(v))v="home";for(const x of VIEWS)$("v-"+x).classList.toggle("on",x===v);if(v!=="respirar")stopBreath(true);window.scrollTo(0,0)}
+function go(v){if(v==="home"){if(location.hash)history.replaceState(null,"",location.pathname+location.search);show("home")}else{location.hash=v}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+const h=new Date().getHours();$("hello").textContent=(h<12?"Bom dia.":h<19?"Boa tarde.":"Boa noite.")+" Um espaço só seu, para cuidar de como se sente.";
+
+/* ícone 1: frases, nunca repetidas até esgotar */
+let curFeel=null;
+$("feels").innerHTML=FEELS.map(([n,c])=>`<button class="feel" style="--c:${c}" data-f="${n}" aria-pressed="false"><i></i>${n}</button>`).join("");
+function nextPhrase(){let bag=ls.get("mf_bag",[]);const last=ls.get("mf_last",-1);bag=bag.filter(i=>i<P.length);if(!bag.length){bag=P.map((_,i)=>i).filter(i=>i!==last);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}const i=bag.shift();ls.set("mf_bag",bag);ls.set("mf_last",i);return i}
+function renderPhrase(){const i=nextPhrase(),[a,b,list]=P[i];
+  $("phraseBox").innerHTML=`<div class="phrase fade" style="--c:${COL[curFeel]}"><p class="tag">Hoje: ${esc(curFeel)}</p><blockquote>${esc(a)}${b?`<span>${esc(b)}</span>`:""}${list?`<ul>${list.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}</blockquote><div class="row"><button class="pri" id="another">Outra frase</button><button class="sec" id="toDiary">Escrever no diário</button></div></div>`}
+$("feels").addEventListener("click",e=>{const b=e.target.closest(".feel");if(!b)return;curFeel=b.dataset.f;for(const x of $("feels").children)x.setAttribute("aria-pressed",x===b);renderPhrase()});
+$("phraseBox").addEventListener("click",e=>{if(e.target.id==="another")renderPhrase();if(e.target.id==="toDiary"){dFeel=curFeel;renderChips();go("diario");setTimeout(()=>$("dText").focus(),50)}});
+
+/* ícone 2: respiração guiada */
+const CYC=[["",""],["","solta esse ar com toda a sua força"],["","solta esse ar com toda a sua força"],["sinta o ar que está entrando","solta esse ar com toda a sua força"],["o ar que entra traz coisas boas","o ar que sai leva as sensações ruins"],["","solta esse ar com toda a sua força"],["","solta esse ar com toda a sua força"],["","solta esse ar com toda a sua força"]];
+const STEP=1200;let steps=[],si=0,timer=null,paused=false;
+function buildSteps(){steps=[];CYC.forEach(([inx,outx],c)=>{for(const [w,x,big] of [["Puxe o ar",inx,1],["Prenda o ar","",1],["Solte o ar",outx,0]])for(let n=1;n<=3;n++)steps.push({w,x,big,n,c});if(c===0)steps.push({w:"Vamos novamente?",x:"",big:0,n:"",c,pause:1})})}
+function tick(){if(si>=steps.length){$("bRun").hidden=true;$("bEnd").hidden=false;timer=null;return}const s=steps[si];$("bWord").textContent=s.w;$("bCount").textContent=s.n;$("bExtra").textContent=s.x;$("ring").classList.toggle("big",!!s.big);$("dots").innerHTML=CYC.map((_,i)=>`<i class="${i<s.c||(i===s.c&&s.w==="Solte o ar"&&s.n===3)?"done":""}"></i>`).join("");si++;timer=setTimeout(tick,s.pause?2600:STEP)}
+function startBreath(){buildSteps();si=0;paused=false;$("bPause").textContent="Pausar";$("bIntro").hidden=true;$("bEnd").hidden=true;$("bRun").hidden=false;$("ring").classList.remove("big");clearTimeout(timer);timer=setTimeout(tick,300)}
+function stopBreath(reset){clearTimeout(timer);timer=null;if(reset){$("bIntro").hidden=false;$("bRun").hidden=true;$("bEnd").hidden=true}}
+$("bStart").onclick=startBreath;$("bAgain").onclick=startBreath;
+$("bStop").onclick=()=>stopBreath(true);
+$("bPause").onclick=()=>{if(paused){paused=false;$("bPause").textContent="Pausar";tick()}else{paused=true;clearTimeout(timer);si=Math.max(0,si-1);$("bPause").textContent="Continuar"}};
+
+/* ícone 3: diário */
+let dFeel=null,entries=ls.get("mf_entries",[]),db=null,col=null,psy=ls.get("mf_psy","");
+function renderChips(){$("dChips").innerHTML=FEELS.map(([n,c])=>`<button class="chip" style="--c:${c}" data-f="${n}" aria-pressed="${n===dFeel}">${n}</button>`).join("")}
+$("dChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;dFeel=dFeel===b.dataset.f?null:b.dataset.f;renderChips()});
+const fmt=t=>new Date(t).toLocaleString("pt-PT",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const waText=e=>`Diário da emoção · ${fmt(e.t)}${e.feel?`\nSentimento: ${e.feel}`:""}\n\n${e.text}`;
+const waHref=e=>`https://wa.me/${psy.replace(/\D/g,"")}?text=${encodeURIComponent(waText(e))}`;
+let confirmId=null;
+function renderList(){const L=[...entries].sort((a,b)=>b.t-a.t);
+  $("dList").innerHTML=L.length?L.map(e=>`<article class="entry" style="--c:${COL[e.feel]||"var(--line)"}"><div class="meta"><span>${esc(fmt(e.t))}</span>${e.feel?`<span>· ${esc(e.feel)}</span>`:""}</div><p class="txt">${esc(e.text)}</p><div class="row">${confirmId===e.id?`<span style="align-self:center;font-weight:700">Apagar este registo?</span><button class="sec" data-del="${esc(e.id)}">Sim, apagar</button><button class="sec" data-cancel="1">Não</button>`:`<a class="btn wa" href="${esc(waHref(e))}" target="_blank" rel="noopener">Enviar à psicóloga pelo WhatsApp</a><button class="sec" data-copy="${esc(e.id)}">Copiar</button><button class="sec" data-ask="${esc(e.id)}">Apagar</button>`}</div></article>`).join(""):`<div class="empty">Ainda não há registos. O que escrever aqui fica guardado e pode ser enviado à sua psicóloga.</div>`}
+$("dList").addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.ask){confirmId=t.dataset.ask;renderList()}
+  else if(t.dataset.cancel){confirmId=null;renderList()}
+  else if(t.dataset.del){const id=t.dataset.del;confirmId=null;entries=entries.filter(x=>x.id!==id);ls.set("mf_entries",entries);renderList();if(col)try{await col.doc(id).delete()}catch(err){}}
+  else if(t.dataset.copy){const en=entries.find(x=>x.id===t.dataset.copy);try{await navigator.clipboard.writeText(waText(en));t.textContent="Copiado"}catch(err){t.textContent="Não foi possível copiar"}setTimeout(()=>{t.textContent="Copiar"},1800)}});
+$("dSave").onclick=async()=>{const text=$("dText").value.trim();if(!text){$("dStatus").textContent="Escreva ou fale alguma coisa antes de guardar.";return}
+  const e={id:"e"+Date.now(),t:Date.now(),feel:dFeel||"",text,kind:"entry"};entries.push(e);ls.set("mf_entries",entries);$("dText").value="";dFeel=null;renderChips();renderList();$("dStatus").textContent="Guardado.";
+  if(col)try{await col.doc(e.id).set(e)}catch(err){$("dStatus").textContent="Guardado neste aparelho."}};
+$("psyNum").value=psy;
+let psyT=null;$("psyNum").addEventListener("input",()=>{psy=$("psyNum").value.trim();ls.set("mf_psy",psy);renderList();clearTimeout(psyT);psyT=setTimeout(async()=>{if(col)try{await col.doc("settings").set({kind:"settings",psy})}catch(err){}},900)});
+renderChips();renderList();show(location.hash.slice(1));
+
+/* guardar na conta (privado) e ditado por voz */
+(async()=>{try{
+  const [d,u]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);
+  const uid=u?await u.id():null;
+  if(d&&uid){db=d;col=db.collection("data/users/"+uid);
+    col.onSnapshot(s=>{const remote=[];for(const doc of s.docs){const x=doc.data();if(x.kind==="settings"){if(document.activeElement!==$("psyNum")){psy=x.psy||"";$("psyNum").value=psy}}else if(x.kind==="entry")remote.push(x)}
+      if(!s.metadata.fromCache){const ids=new Set(remote.map(x=>x.id));const local=entries.filter(x=>!ids.has(x.id));entries=remote.concat(local);ls.set("mf_entries",entries);for(const x of local)col.doc(x.id).set(x).catch(()=>{})}else if(remote.length){const ids=new Set(remote.map(x=>x.id));entries=remote.concat(entries.filter(x=>!ids.has(x.id)))}
+      renderList()},()=>{});}
+}catch(e){}})();
+(async()=>{try{const dic=await window.claude?.use?.("dictation");if(!dic)return;const mic=$("dMic");mic.hidden=false;let live=false;
+  dic.onPartial(({text})=>{$("dPartial").textContent=text});
+  dic.onFinal(({text})=>{const ta=$("dText");ta.value=(ta.value&&!/\s$/.test(ta.value)?ta.value+" ":ta.value)+text;$("dPartial").textContent=""});
+  dic.onState(({state})=>{live=state==="listening";mic.classList.toggle("live",live);mic.setAttribute("aria-label",live?"Parar de falar":"Falar em vez de escrever");if(!live)$("dPartial").textContent=""});
+  mic.onclick=()=>{if(live){dic.stop().catch(()=>{});return}dic.start().catch(err=>{if(err&&err.code==="not_granted")mic.hidden=true;$("dStatus").textContent="O microfone não ficou disponível. Pode escrever normalmente."})};
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
